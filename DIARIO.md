@@ -263,7 +263,7 @@ $ git push -u origin feature/opcion-5
 ```
 ---
 
-# Diario — Explicación
+# 2 Diario — Explicación
 ---
 ## ¿Por qué la rama parte de `dev` y no de `main`?
 
@@ -383,7 +383,7 @@ $ git push -u origin feature/opcion-6
 
 ---
 
-# Diario — Explicación
+# 3 Diario — Explicación
 
 ---
 
@@ -449,7 +449,7 @@ $ git pull origin dev
 
 ---
 
-# Diario — Explicación
+# 4 Diario — Explicación
 
 ---
 
@@ -483,26 +483,13 @@ Es especialmente útil porque:
 Es una práctica fundamental en entornos profesionales.
 
 ---
-
-## Captura 4
-
-![PR Feature A - Files changed](./capturas/tarea4-pr-feature-a-files-changed.png)
-
-
 ---
-
 # Tarea 5 — Pull Request 2: Feature B a `dev` (conflicto)
-
----
 
 ## 5.1 Crear la Pull Request
 
 Abrir una nueva Pull Request desde:
-
-```text id="b3k7ny"
-feature/opcion-6 → dev
-```
-
+![PR Feature B con conflicto](./capturas/Tarea5_2_Conflicto_Cant_Automatically_Merge.png)
 ---
 
 ## 5.2 GitHub detectará un conflicto
@@ -510,32 +497,18 @@ feature/opcion-6 → dev
 Como ambas ramas modifican la misma línea de la Opción 3, GitHub no podrá hacer el merge automáticamente.
 
 Aparecerá el aviso de conflicto en rojo.
-
+![PR Feature B con conflicto](./capturas/Tarea5_2b_Conflicto_FilesChanges.png)
 ---
 
 ## 5.3 Resolver el conflicto en local
 
 ---
 
-### Paso 1 — Cambiar a la rama correspondiente
+### Paso 1 — Cambiar a la rama correspondiente, Descargar la última versión de `dev` y Fusionar con la rama remota
 
-```bash id="r2v8mq"
+```bash 
 $ git switch feature/opcion-6
-```
-
----
-
-### Paso 2 — Descargar la última versión de `dev`
-
-```bash id="x6k1pc"
 $ git fetch origin dev
-```
-
----
-
-### Paso 3 — Fusionar con la rama remota
-
-```bash id="q4n9zs"
 $ git merge origin/dev
 ```
 
@@ -547,7 +520,7 @@ Aquí Git detectará el conflicto.
 
 Abrir:
 
-```text id="p7m3fd"
+```text
 src/app.tsx
 ```
 
@@ -559,6 +532,8 @@ en Visual Studio Code y localizar:
 >>>>>>>
 ```
 
+![Marcadores de conflicto en VS Code](./capturas/Tarea5_3_ResolucionLocalConflictos.png)
+
 ---
 
 ### Paso 5 — Resolver manualmente
@@ -567,7 +542,7 @@ Decidir qué versión conservar.
 
 En este caso:
 
-```ts id="h1k7rv"
+```ts
 description: "Flujo profesional"
 ```
 
@@ -581,33 +556,28 @@ Eliminar los marcadores de conflicto.
 
 Ejecutar:
 
-```bash id="w8q2my"
+```bash
 $ npm run dev
 ```
 
 Comprobar en el navegador que todas las opciones se muestran correctamente.
+![Aplicación final con todas las opciones](./capturas/Tarea5_4_ConflictosResueltos.png)
 
 ---
 
 ### Paso 7 — Crear commit de resolución
 
-Guardar cambios:
+Guardar cambios, hacer commit y push:
 
-```bash id="n6r4pz"
+```bash
 $ git add .
-```
-
-Crear commit:
-
-```bash id="z3m7kt"
 $ git commit -m "merge: resolver conflicto de descripción en Opción 3"
-```
 
----
+```
 
 ### Paso 8 — Subir la rama
 
-```bash id="c9v1sx"
+```bash
 $ git push origin feature/opcion-6
 ```
 
@@ -619,25 +589,23 @@ Regresar a GitHub.
 
 El conflicto ya habrá desaparecido y se podrá hacer:
 
-```text id="e4k8nu"
+```text
 Merge Pull Request
 ```
 
+![Aplicación final con todas las opciones](./capturas/Tarea5_5_MergeSinConflictos.png)
 ---
 
 ## 5.5 Actualizar la rama local `dev`
 
 ```bash id="t2p6mw"
 $ git switch dev
-```
-
-```bash id="f7n3rx"
 $ git pull origin dev
 ```
 
 ---
 
-# Diario — Explicación
+# 5 Diario — Explicación
 
 ---
 
@@ -645,16 +613,9 @@ $ git pull origin dev
 
 Cuando Git no puede decidir automáticamente qué cambio conservar, inserta marcadores especiales:
 
-```text id="g1r9ku"
-<<<<<<< HEAD
-=======
->>>>>>>
-```
-
 Su significado es:
 
 * `<<<<<<< HEAD` → inicio de la versión actual
-* `=======` → separación entre ambas versiones
 * `>>>>>>>` → final de la versión que llega desde el merge
 
 Esto permite al desarrollador decidir manualmente qué contenido debe mantenerse.
@@ -663,48 +624,287 @@ Esto permite al desarrollador decidir manualmente qué contenido debe mantenerse
 
 ## ¿Qué criterio usé para resolverlo?
 
-En este caso decidí conservar:
+En este caso decidí conservar los cambios de mi rama con la opción-6:
 
-```ts id="y8m2pl"
+```ts
 description: "Flujo profesional"
 ```
-
 porque esa era la modificación correspondiente a la rama `feature/opcion-6`, que era la funcionalidad que estaba integrando en ese momento.
 
-Además, era la instrucción específica indicada en la práctica.
+---
+# Tarea 6 — Limpieza y cierre del diario
 
-Después eliminé los marcadores y dejé el archivo limpio y funcional.
+
+## 6.1 Eliminar las ramas feature en GitHub
+
+Una vez que ambas Pull Requests han sido mergeadas correctamente en `dev`, ya no es necesario mantener las ramas de trabajo.
+
+Desde GitHub:
+
+* Pulsar el botón **Delete branch**
+* o acceder a la pestaña **Branches**
+
+y eliminar:
+
+```text
+feature/opcion-5
+feature/opcion-6
+```
+
+![Delete Branches](./capturas/Tarea6_1_DeleteBranches.png)
+
+## 6.2 Eliminar las ramas feature en local
+
+Desde terminal:
+
+```bash
+$ git branch -d feature/opcion-5
+$ git branch -d feature/opcion-6
+```
+El parámetro `-d` elimina la rama solo si ya ha sido mergeada correctamente.
 
 ---
 
-## Capturas obligatorias
+## 6.3 Verificar ramas restantes
 
-### Captura 5
+Comprobar que únicamente permanecen:
 
-```md id="p4v7cn"
-![PR Feature B con conflicto](./capturas/tarea5-pr-conflicto-rojo.png)
+* `main`
+* `dev`
+
+```bash
+$ git branch
+```
+Salida :
+
+```bash
+* dev
+  main
 ```
 
 ---
 
-### Captura 6
+## 6.4 Completar `DIARIO.md`
 
-```md id="u1n8mk"
-![Marcadores de conflicto en VS Code](./capturas/tarea6-marcadores-conflicto.png)
+---
+
+## Guardar cambios finales
+
+Añadir el diario y crear commit:
+
+```bash id="u6m3pf"
+$ git add DIARIO.md
+$ git commit -m "docs: completar diario final de laboratorio Git"
+```
+
+Subir al repositorio:
+
+```bash 
+$ git push origin dev
 ```
 
 ---
 
-### Captura 7
+# Diario — Cierre final
 
-```md id="d5q3rx"
-![Aplicación final con todas las opciones](./capturas/tarea7-app-final.png)
+---
+
+## Captura 8
+
+Ejecutar:
+
+```bash id="r4k2pm"
+$ git log --oneline
 ```
 
+Ejemplo:
 
-## Captura recomendada
+```text id="j7m8sq"
+a3f8c21 docs: completar diario final de laboratorio Git
+b6d2f90 merge: resolver conflicto de descripción en Opción 3
+c8e4a11 feat: añadir Opción 6 y actualizar descripción de Opción 3
+d1f7b52 feat: añadir Opción 5 y actualizar descripción de Opción 3
+```
 
-Más adelante será necesaria la captura de estos marcadores de conflicto en Visual Studio Code para evidenciar la resolución manual.
+Insertar la captura:
+
+```md id="v3p6rx"
+![Git log final](./capturas/tarea8-git-log-final.png)
+```
+
+---
+
+## Reflexión personal
+
+Lo que me resultó más difícil fue entender correctamente cómo se producen los conflictos de merge y cómo resolverlos sin cometer errores.
+
+Al principio parecía confuso ver los marcadores `<<<<<<<`, `=======` y `>>>>>>>`, porque no estaba claro qué parte pertenecía a cada rama y cuál debía conservarse.
+
+También fue importante comprender la diferencia entre `origin` y `upstream`, así como el motivo por el que las ramas feature deben salir desde `dev` y no desde `main`.
+
+Ahora tiene mucho más sentido el flujo completo de trabajo con ramas, Pull Requests y revisiones antes del merge, ya que permite mantener el proyecto más limpio, organizado y profesional.
+
+Especialmente entendí mejor por qué `main` debe mantenerse estable y cómo `dev` actúa como zona de integración antes de producción.
+
+---
+
+# Tareas opcionales
+
+---
+
+# Opcional 1 — Feature Flag
+
+---
+
+## Modificar el fichero `.env`
+
+Abrir:
+
+```text id="f9m2vw"
+.env
+```
+
+Buscar:
+
+```env id="p7n4kx"
+VITE_FEATURE_OPCION_3=true
+```
+
+Cambiar temporalmente a:
+
+```env id="y1r8mz"
+VITE_FEATURE_OPCION_3=false
+```
+
+---
+
+## Ejecutar la aplicación
+
+```bash id="c5q9pu"
+$ npm run dev
+```
+
+Comprobar en el navegador que la **Opción 3 desaparece** sin modificar el código fuente.
+
+Esto demuestra cómo funcionan los **feature flags**.
+
+Después, volver a dejar:
+
+```env id="b2v6rx"
+VITE_FEATURE_OPCION_3=true
+```
+
+y reiniciar el servidor.
+
+---
+
+## Diario — Explicación
+
+### ¿Por qué `.env` no está en Git?
+
+El fichero `.env` suele contener información sensible o específica del entorno local, como:
+
+* credenciales
+* claves API
+* configuraciones privadas
+* variables temporales
+* configuraciones distintas entre desarrollo y producción
+
+Por seguridad, este archivo normalmente está incluido en `.gitignore` para evitar subirlo al repositorio.
+
+---
+
+### ¿Para qué sirve `.env.example`?
+
+El archivo `.env.example` sirve como plantilla pública.
+
+Permite indicar:
+
+* qué variables necesita el proyecto
+* qué nombres deben tener
+* qué configuración mínima es necesaria
+
+pero sin exponer valores reales ni información sensible.
+
+Es una guía para que otros desarrolladores puedan crear su propio `.env`.
+
+---
+
+# Opcional 2 — PR final: `dev` → `main`
+
+---
+
+## Crear Pull Request de release
+
+Abrir una Pull Request desde:
+
+```text id="d6k1py"
+dev → main
+```
+
+Título:
+
+```text id="m4r8qs"
+release: Opciones 5 y 6 + mejoras Opción 3
+```
+
+---
+
+## Revisar Files changed
+
+Comprobar que se incluyen:
+
+* Opción 5
+* Opción 6
+* cambios en Opción 3
+* resolución de conflictos
+* diario final
+
+Solo cuando todo esté correcto, proceder al merge.
+
+---
+
+## Mergear la release
+
+```text id="t8p3mx"
+Merge Pull Request
+```
+
+Con esto, los cambios pasan finalmente a producción (`main`).
+
+---
+
+## Actualizar `main` en local
+
+```bash id="n7q2pv"
+$ git switch main
+```
+
+```bash id="s3v9kr"
+$ git pull origin main
+```
+
+---
+
+## Diario — Explicación
+
+### ¿Por qué el release se hace desde `dev` y no desde una feature branch?
+
+Porque `dev` actúa como rama de integración donde se reúnen, prueban y validan todas las funcionalidades antes de llegar a producción.
+
+Las feature branches contienen cambios aislados e individuales, pero no garantizan que todo el sistema funcione correctamente en conjunto.
+
+Hacer el release desde `dev` permite:
+
+* validar el conjunto completo de cambios
+* resolver conflictos previamente
+* asegurar estabilidad antes de producción
+* mantener un flujo de trabajo profesional
+* proteger la rama `main`
+
+Por eso nunca se debería pasar directamente de una feature branch a `main`, sino primero integrar todo en `dev`.
+
+
 
 
 # Capturas obligatorias
