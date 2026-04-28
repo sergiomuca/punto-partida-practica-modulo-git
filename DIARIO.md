@@ -702,37 +702,16 @@ Subir al repositorio:
 ```bash 
 $ git push origin dev
 ```
-
 ---
 
 # Diario — Cierre final
 
----
-
-## Captura 8
-
 Ejecutar:
 
-```bash id="r4k2pm"
+```bash
 $ git log --oneline
 ```
-
-Ejemplo:
-
-```text id="j7m8sq"
-a3f8c21 docs: completar diario final de laboratorio Git
-b6d2f90 merge: resolver conflicto de descripción en Opción 3
-c8e4a11 feat: añadir Opción 6 y actualizar descripción de Opción 3
-d1f7b52 feat: añadir Opción 5 y actualizar descripción de Opción 3
-```
-
-Insertar la captura:
-
-```md id="v3p6rx"
-![Git log final](./capturas/tarea8-git-log-final.png)
-```
-
----
+![Git log final](./capturas/Tarea6_CierreDiario.png)
 
 ## Reflexión personal
 
@@ -741,8 +720,6 @@ Lo que me resultó más difícil fue entender correctamente cómo se producen lo
 Al principio parecía confuso ver los marcadores `<<<<<<<`, `=======` y `>>>>>>>`, porque no estaba claro qué parte pertenecía a cada rama y cuál debía conservarse.
 
 También fue importante comprender la diferencia entre `origin` y `upstream`, así como el motivo por el que las ramas feature deben salir desde `dev` y no desde `main`.
-
-Ahora tiene mucho más sentido el flujo completo de trabajo con ramas, Pull Requests y revisiones antes del merge, ya que permite mantener el proyecto más limpio, organizado y profesional.
 
 Especialmente entendí mejor por qué `main` debe mantenerse estable y cómo `dev` actúa como zona de integración antes de producción.
 
@@ -760,20 +737,14 @@ Especialmente entendí mejor por qué `main` debe mantenerse estable y cómo `de
 
 Abrir:
 
-```text id="f9m2vw"
+```text 
 .env
 ```
 
 Buscar:
 
-```env id="p7n4kx"
+```env
 VITE_FEATURE_OPCION_3=true
-```
-
-Cambiar temporalmente a:
-
-```env id="y1r8mz"
-VITE_FEATURE_OPCION_3=false
 ```
 
 ---
@@ -788,29 +759,15 @@ Comprobar en el navegador que la **Opción 3 desaparece** sin modificar el códi
 
 Esto demuestra cómo funcionan los **feature flags**.
 
-Después, volver a dejar:
-
-```env id="b2v6rx"
-VITE_FEATURE_OPCION_3=true
-```
-
-y reiniciar el servidor.
-
 ---
 
 ## Diario — Explicación
 
 ### ¿Por qué `.env` no está en Git?
 
-El fichero `.env` suele contener información sensible o específica del entorno local, como:
+El fichero `.env` suele contener información sensible o específica del entorno local, como credenciales, claves, configuraciones privadas, etc.
 
-* credenciales
-* claves API
-* configuraciones privadas
-* variables temporales
-* configuraciones distintas entre desarrollo y producción
-
-Por seguridad, este archivo normalmente está incluido en `.gitignore` para evitar subirlo al repositorio.
+Por motivos de seguridad, este archivo normalmente está incluido en `.gitignore` para evitar subirlo al repositorio.
 
 ---
 
@@ -818,15 +775,7 @@ Por seguridad, este archivo normalmente está incluido en `.gitignore` para evit
 
 El archivo `.env.example` sirve como plantilla pública.
 
-Permite indicar:
-
-* qué variables necesita el proyecto
-* qué nombres deben tener
-* qué configuración mínima es necesaria
-
-pero sin exponer valores reales ni información sensible.
-
-Es una guía para que otros desarrolladores puedan crear su propio `.env`.
+Permite indicar variables del proyecto y configuración mínima.
 
 ---
 
@@ -835,16 +784,14 @@ Es una guía para que otros desarrolladores puedan crear su propio `.env`.
 ---
 
 ## Crear Pull Request de release
-
 Abrir una Pull Request desde:
-
-```text id="d6k1py"
+```text
 dev → main
 ```
 
 Título:
 
-```text id="m4r8qs"
+```text
 release: Opciones 5 y 6 + mejoras Opción 3
 ```
 
@@ -866,7 +813,7 @@ Solo cuando todo esté correcto, proceder al merge.
 
 ## Mergear la release
 
-```text id="t8p3mx"
+```text
 Merge Pull Request
 ```
 
@@ -876,11 +823,11 @@ Con esto, los cambios pasan finalmente a producción (`main`).
 
 ## Actualizar `main` en local
 
-```bash id="n7q2pv"
+```bash
 $ git switch main
 ```
 
-```bash id="s3v9kr"
+```bash
 $ git pull origin main
 ```
 
@@ -890,39 +837,10 @@ $ git pull origin main
 
 ### ¿Por qué el release se hace desde `dev` y no desde una feature branch?
 
-Porque `dev` actúa como rama de integración donde se reúnen, prueban y validan todas las funcionalidades antes de llegar a producción.
+Porque `dev` actúa como rama de integración o desarrollo donde se realizan todas las pruebas, validaciones etc., es la previa a llegar a producción.
 
 Las feature branches contienen cambios aislados e individuales, pero no garantizan que todo el sistema funcione correctamente en conjunto.
 
-Hacer el release desde `dev` permite:
-
-* validar el conjunto completo de cambios
-* resolver conflictos previamente
-* asegurar estabilidad antes de producción
-* mantener un flujo de trabajo profesional
-* proteger la rama `main`
-
-Por eso nunca se debería pasar directamente de una feature branch a `main`, sino primero integrar todo en `dev`.
-
-
-
-
-# Capturas obligatorias
-
----
-
-| Nº      | Evidencia requerida                                                                 |
-| ------- | ----------------------------------------------------------------------------------- |
-| Tarea 1 | Terminal con `git remote -v` mostrando `origin` y `upstream`                        |
-| Tarea 2 | GitHub con la rama `dev` visible en el desplegable de ramas                         |
-| Tarea 3 | La app en el navegador con la Opción 5 recién añadida                               |
-| Tarea 4 | El PR de Feature A en GitHub con la pestaña **Files changed** abierta               |
-| Tarea 5 | El PR de Feature B mostrando el banner rojo de conflicto                            |
-| Tarea 6 | Los marcadores de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`) en Visual Studio Code |
-| Tarea 7 | La app en el navegador con todas las opciones visibles tras resolver el conflicto   |
-| Tarea 8 | Terminal con `git log --oneline` en `main` mostrando todos los commits              |
-
-
-
+Nunca se debería pasar directamente de una feature branch a `main`, sino primero integrar todo en `dev`.
 
 
