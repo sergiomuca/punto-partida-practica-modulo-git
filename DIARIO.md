@@ -280,6 +280,431 @@ Trabajar desde `dev` permite:
 De este modo, `feature/opcion-5` desarrolla nuevas funcionalidades del proyecto sin comprometer la estabilidad de la rama principal.
 
 ---
+# Tarea 3 — Feature Branch B: añadir la Opción 6 (conflicto)
+
+
+Esta rama debe crearse **antes de hacer el merge de la Tarea 2**, para que ambas ramas (`feature/opcion-5` y `feature/opcion-6`) partan exactamente del mismo punto en `dev`.
+
+Esto es lo que provocará posteriormente el conflicto de merge.
+
+---
+
+## 3.1 Volver a la rama `dev` y Crear la rama `feature/opcion-6`
+
+Primero regresamos a la rama base:
+
+```bash
+$ git switch dev
+$ git switch -c feature/opcion-6
+```
+
+---
+
+## 3.2 
+
+Creamos la nueva rama de trabajo:
+
+```bash
+$ git switch -c feature/opcion-6
+```
+
+---
+
+## 3.3 Modificar `src/app.tsx`
+
+Abrimos el archivo:
+
+```text
+src/app.tsx
+```
+
+Dentro del array `OPTIONS`, añadimos la nueva tarjeta:
+
+```ts id="j49n2m"
+{
+  id: 6,
+  title: "Opción 6",
+  description: "gitignore",
+  message:
+    "El fichero .gitignore le dice a Git qué ficheros debe ignorar. Úsalo para excluir ficheros de entorno (.env), dependencias (node_modules) y cualquier cosa que no deba estar en el repositorio.",
+  featureFlag: false,
+},
+```
+
+---
+
+## 3.4 Modificar la Opción 3
+
+Cambiar también el campo:
+
+```ts
+description: "Flujo profesional",
+```
+
+---
+
+## Importante sobre el conflicto
+
+La rama anterior (`feature/opcion-5`) modificó esa misma línea con este valor:
+
+```ts
+description: "Flujo de trabajo",
+```
+
+Mientras que esta nueva rama la cambia a:
+
+```ts
+description: "Flujo profesional",
+```
+
+Ambas ramas parten del mismo punto en `dev`, pero modifican exactamente la misma línea de forma diferente.
+
+Esto provocará un conflicto de merge.
+
+---
+
+## 3.5 Crear el commit
+
+Guardar los cambios y Crear el commit:
+
+```bash
+$ git add .
+$ git commit -m "feat: añadir Opción 6 y actualizar descripción de Opción 3"
+```
+---
+
+## 3.6 Subir la rama al fork
+
+Enviar la rama al repositorio remoto:
+
+```bash
+$ git push -u origin feature/opcion-6
+```
+
+---
+
+# Diario — Explicación
+
+---
+
+## ¿Qué es un conflicto en Git?
+
+Un conflicto en Git ocurre cuando dos ramas modifican la misma parte de un mismo archivo y Git no puede decidir automáticamente cuál de los cambios debe conservar.
+
+Git puede fusionar cambios automáticamente cuando afectan a líneas diferentes, pero si ambas ramas modifican exactamente la misma línea, necesita que el desarrollador intervenga manualmente.
+
+---
+
+## ¿Por qué se produce aquí?
+
+En este caso, tanto `feature/opcion-5` como `feature/opcion-6` parten desde la misma rama `dev`.
+
+Las dos ramas modifican el mismo campo de la Opción 3. La rama 5 con el valor de Flujo de trabajo y la rama 6 con el valor de Flujo Profesional.
+
+
+Cuando Git intente fusionar ambas ramas, detectará que no puede saber cuál de los dos cambios debe mantenerse, generando un conflicto.
+
+---
+
+# Tarea 4 — Pull Request 1: Feature A a `dev`
+
+---
+
+## 4.1 Crear la Pull Request en GitHub
+
+Abrir una Pull Request en GitHub desde:
+![PR Feature A - Files changed](./capturas/Tarea4_1-crearPullRequest-Feature5.png)
+
+---
+
+## 4.2 Título de la Pull Request
+![PR Feature A - Files changed](./capturas/Tarea4_2-crearPullReques-Feature5.png)
+
+---
+
+## 4.3 Revisar la pestaña **Files changed**
+
+Antes de hacer merge, abrir la pestaña:
+![Revisar Cambios en la Pull Request](./capturas/Tarea4_3-RevisarCambiosPullRequest.png)
+
+
+---
+
+## 4.4 Mergear la Pull Request
+
+Una vez revisado todo:
+![Revisar Cambios en la Pull Request](./capturas/Tarea4_5-Git-Pull.png)
+
+
+Con esto, los cambios pasan de `feature/opcion-5` a `dev`.
+
+---
+
+## 4.5 Actualizar la rama local `dev`
+
+```bash
+$ git switch dev
+$ git pull origin dev
+```
+
+---
+
+# Diario — Explicación
+
+---
+
+## ¿Qué revisé en la pestaña Files changed?
+
+En la pestaña **Files changed** revisé exactamente qué líneas habían cambiado respecto a la rama `dev`.
+
+Comprobé que:
+
+* la nueva tarjeta de la Opción 5 estaba correctamente añadida
+* la modificación de la Opción 3 era la esperada
+* no existían cambios accidentales en otras partes del proyecto
+* no se habían incluido ficheros innecesarios como dependencias o configuraciones no deseadas
+
+Esto permite asegurar que el Pull Request contiene únicamente los cambios previstos.
+
+---
+
+## ¿Por qué es útil hacerlo antes de mergear?
+
+Revisar esta pestaña ayuda a detectar errores antes de integrar cambios en una rama compartida.
+
+Es especialmente útil porque:
+
+* evita subir errores a la rama de desarrollo
+* permite revisar el código antes de aprobarlo
+* mejora el control del historial del proyecto
+* facilita el trabajo colaborativo
+* reduce futuros conflictos y problemas de integración
+
+Es una práctica fundamental en entornos profesionales.
+
+---
+
+## Captura 4
+
+![PR Feature A - Files changed](./capturas/tarea4-pr-feature-a-files-changed.png)
+
+
+---
+
+# Tarea 5 — Pull Request 2: Feature B a `dev` (conflicto)
+
+---
+
+## 5.1 Crear la Pull Request
+
+Abrir una nueva Pull Request desde:
+
+```text id="b3k7ny"
+feature/opcion-6 → dev
+```
+
+---
+
+## 5.2 GitHub detectará un conflicto
+
+Como ambas ramas modifican la misma línea de la Opción 3, GitHub no podrá hacer el merge automáticamente.
+
+Aparecerá el aviso de conflicto en rojo.
+
+---
+
+## 5.3 Resolver el conflicto en local
+
+---
+
+### Paso 1 — Cambiar a la rama correspondiente
+
+```bash id="r2v8mq"
+$ git switch feature/opcion-6
+```
+
+---
+
+### Paso 2 — Descargar la última versión de `dev`
+
+```bash id="x6k1pc"
+$ git fetch origin dev
+```
+
+---
+
+### Paso 3 — Fusionar con la rama remota
+
+```bash id="q4n9zs"
+$ git merge origin/dev
+```
+
+Aquí Git detectará el conflicto.
+
+---
+
+### Paso 4 — Abrir el archivo conflictivo
+
+Abrir:
+
+```text id="p7m3fd"
+src/app.tsx
+```
+
+en Visual Studio Code y localizar:
+
+```text id="s5t8lu"
+<<<<<<< HEAD
+=======
+>>>>>>>
+```
+
+---
+
+### Paso 5 — Resolver manualmente
+
+Decidir qué versión conservar.
+
+En este caso:
+
+```ts id="h1k7rv"
+description: "Flujo profesional"
+```
+
+Se mantiene esta versión porque pertenece a esta rama (`feature/opcion-6`).
+
+Eliminar los marcadores de conflicto.
+
+---
+
+### Paso 6 — Verificar la aplicación
+
+Ejecutar:
+
+```bash id="w8q2my"
+$ npm run dev
+```
+
+Comprobar en el navegador que todas las opciones se muestran correctamente.
+
+---
+
+### Paso 7 — Crear commit de resolución
+
+Guardar cambios:
+
+```bash id="n6r4pz"
+$ git add .
+```
+
+Crear commit:
+
+```bash id="z3m7kt"
+$ git commit -m "merge: resolver conflicto de descripción en Opción 3"
+```
+
+---
+
+### Paso 8 — Subir la rama
+
+```bash id="c9v1sx"
+$ git push origin feature/opcion-6
+```
+
+---
+
+## 5.4 Volver al PR y hacer merge
+
+Regresar a GitHub.
+
+El conflicto ya habrá desaparecido y se podrá hacer:
+
+```text id="e4k8nu"
+Merge Pull Request
+```
+
+---
+
+## 5.5 Actualizar la rama local `dev`
+
+```bash id="t2p6mw"
+$ git switch dev
+```
+
+```bash id="f7n3rx"
+$ git pull origin dev
+```
+
+---
+
+# Diario — Explicación
+
+---
+
+## ¿Qué significan los marcadores de conflicto?
+
+Cuando Git no puede decidir automáticamente qué cambio conservar, inserta marcadores especiales:
+
+```text id="g1r9ku"
+<<<<<<< HEAD
+=======
+>>>>>>>
+```
+
+Su significado es:
+
+* `<<<<<<< HEAD` → inicio de la versión actual
+* `=======` → separación entre ambas versiones
+* `>>>>>>>` → final de la versión que llega desde el merge
+
+Esto permite al desarrollador decidir manualmente qué contenido debe mantenerse.
+
+---
+
+## ¿Qué criterio usé para resolverlo?
+
+En este caso decidí conservar:
+
+```ts id="y8m2pl"
+description: "Flujo profesional"
+```
+
+porque esa era la modificación correspondiente a la rama `feature/opcion-6`, que era la funcionalidad que estaba integrando en ese momento.
+
+Además, era la instrucción específica indicada en la práctica.
+
+Después eliminé los marcadores y dejé el archivo limpio y funcional.
+
+---
+
+## Capturas obligatorias
+
+### Captura 5
+
+```md id="p4v7cn"
+![PR Feature B con conflicto](./capturas/tarea5-pr-conflicto-rojo.png)
+```
+
+---
+
+### Captura 6
+
+```md id="u1n8mk"
+![Marcadores de conflicto en VS Code](./capturas/tarea6-marcadores-conflicto.png)
+```
+
+---
+
+### Captura 7
+
+```md id="d5q3rx"
+![Aplicación final con todas las opciones](./capturas/tarea7-app-final.png)
+```
+
+
+## Captura recomendada
+
+Más adelante será necesaria la captura de estos marcadores de conflicto en Visual Studio Code para evidenciar la resolución manual.
 
 
 # Capturas obligatorias
